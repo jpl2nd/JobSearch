@@ -1,0 +1,26 @@
+{
+  "name": "jobsearch-ai-assistant",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap": "powershell -ExecutionPolicy Bypass -File .\\scripts\\bootstrap.ps1",
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm --workspace @jobsearch/server run dev",
+    "dev:web": "npm --workspace @jobsearch/web run dev",
+    "build": "npm run build:shared && npm run build:server && npm run build:web",
+    "build:shared": "npm --workspace @jobsearch/shared run build",
+    "build:server": "npm --workspace @jobsearch/server run build",
+    "build:web": "npm --workspace @jobsearch/web run build",
+    "install:service": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install-service.ps1",
+    "test": "npm --workspace @jobsearch/server run test",
+    "lint": "npm run build:shared && npm --workspace @jobsearch/server run typecheck && npm --workspace @jobsearch/web run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  }
+}

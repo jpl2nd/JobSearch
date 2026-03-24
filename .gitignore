@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.turbo/
+.DS_Store
+*.log
+apps/server/data/
+apps/server/uploads/
+apps/server/tmp/
+
